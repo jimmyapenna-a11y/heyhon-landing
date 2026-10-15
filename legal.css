@@ -1,22 +1,33 @@
+/* Mirrors src/lib/theme.ts and web/index.html. Keep in step. */
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap");
 :root {
-  --bg: #1A0F1E; --card: #2A1B31; --border: #3E2A48;
-  --pink: #FF5C8A; --pink-soft: #FF8FB0; --text: #F7EFF5; --dim: #B99FC1;
+  --bg: #120E14; --hairline: rgba(255,255,255,0.08);
+  --text: #F7F4EF; --muted: #BDB5B8; --faint: #857D81;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
+html { background: var(--bg); }
 body {
-  background: var(--bg); color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.7; -webkit-font-smoothing: antialiased;
+  background: var(--bg); color: var(--text); font-family: var(--sans);
+  line-height: 1.7; -webkit-font-smoothing: antialiased; position: relative;
 }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px 60px; }
-nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 10px; }
-.wordmark { font-size: 22px; font-weight: 800; color: var(--text); text-decoration: none; }
-.wordmark span { color: var(--pink); }
-h1 { font-size: 34px; font-weight: 800; margin-top: 30px; letter-spacing: -0.01em; }
-.date { color: var(--dim); font-size: 14px; margin-top: 6px; }
-h2 { font-size: 20px; font-weight: 800; margin-top: 34px; }
-p, li { color: var(--dim); font-size: 15.5px; margin-top: 10px; }
+body::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 420px; pointer-events: none;
+  background: radial-gradient(ellipse at 30% 0%, rgba(212,98,42,0.45) 0%, rgba(138,42,74,0.35) 38%, rgba(18,14,20,0) 78%);
+}
+.wrap { position: relative; max-width: 760px; margin: 0 auto; padding: 0 24px 60px; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 24px 0 10px; }
+.wordmark {
+  font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--text); text-decoration: none;
+}
+.wordmark span { color: inherit; }
+h1 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 48px; line-height: 1.05; margin-top: 36px; }
+.date { color: var(--faint); font-size: 14px; margin-top: 8px; }
+h2 { font-size: 18px; font-weight: 500; margin-top: 36px; }
+p, li { color: var(--muted); font-size: 15.5px; margin-top: 10px; }
 ul { padding-left: 22px; margin-top: 6px; }
-strong { color: var(--text); }
-a { color: var(--pink-soft); }
-footer { border-top: 1px solid var(--border); margin-top: 50px; padding-top: 20px; color: var(--dim); font-size: 13px; }
+strong { color: var(--text); font-weight: 500; }
+a { color: var(--text); }
+footer { border-top: 1px solid var(--hairline); margin-top: 50px; padding-top: 20px; color: var(--faint); font-size: 13px; }
